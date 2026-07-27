@@ -48,14 +48,15 @@ def compute_position_velocity_orientation_errors(est_pos, gt_pos, est_vel, gt_ve
 
 def compute_position_velocity_errors(est_pos, gt_pos, est_vel, gt_vel):
     """
-    Compute RMSE errors for position, velocity, and orientation.
+    Compute position and velocity RMSE errors for arrays shaped (N, 3)
+    containing x, y, and z components.
     Returns a dictionary with RMSE values.
     """
     errors = {
-        "position_rmse": compute_rmse(est_pos[:, 1:], gt_pos[:, 1:]),
-        "velocity_rmse": compute_rmse(est_vel[:, 1:], gt_vel[:, 1:]),
-        "position_rrmse": compute_rmse(est_pos[500-1:, 1:] - est_pos[:-500+1, 1:], gt_pos[500-1:, 1:] - gt_pos[:-500+1, 1:]),
-        "velocity_rrmse": compute_rmse(est_vel[500-1:, 1:] - est_vel[:-500+1, 1:], gt_vel[500-1:, 1:] - gt_vel[:-500+1, 1:])
+        "position_rmse": compute_rmse(est_pos, gt_pos),
+        "velocity_rmse": compute_rmse(est_vel, gt_vel),
+        "position_rrmse": compute_rmse(est_pos[500-1:] - est_pos[:-500+1], gt_pos[500-1:] - gt_pos[:-500+1]),
+        "velocity_rrmse": compute_rmse(est_vel[500-1:] - est_vel[:-500+1], gt_vel[500-1:] - gt_vel[:-500+1])
 
     }
     return errors
